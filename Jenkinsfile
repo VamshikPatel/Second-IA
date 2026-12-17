@@ -2,12 +2,12 @@ pipeline {
     agent any
 
     tools {
-        jdk 'JDK17'
-        maven 'Maven3'
+        jdk 'JDK 25'
+        maven 'maven-3.9.16'
     }
 
     environment {
-        IMAGE_NAME = 'DOCKERHUB_USERNAME/second-ia'
+        IMAGE_NAME = 'vamshikpatel/second-ia'
         IMAGE_TAG = 'latest'
     }
 
