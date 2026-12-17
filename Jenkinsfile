@@ -7,6 +7,7 @@ pipeline {
     }
 
     environment {
+        PATH = "C:\\Program Files\\Docker\\Docker\\resources\\bin;${env.PATH}"
         IMAGE_NAME = 'vamshikpatel/second-ia'
         IMAGE_TAG = 'latest'
     }
