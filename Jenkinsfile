@@ -43,7 +43,7 @@ pipeline {
             steps {
                 echo 'Running SonarQube code analysis...'
                 withSonarQubeEnv('SonarQube') {
-                    bat 'mvn -B sonar:sonar -Dsonar.projectKey=Second-IA'
+                    bat 'mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:4.0.0.4121:sonar -Dsonar.projectKey=Second-IA'
                 }
             }
         }
