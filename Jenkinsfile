@@ -7,7 +7,7 @@ pipeline {
     }
 
     environment {
-        PATH = "C:\\Program Files\\Docker\\Docker\\resources\\bin;${env.PATH}"
+        DOCKER_CMD = 'C:\\Users\\Student-A\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe'
         IMAGE_NAME = 'vamshikpatel/second-ia'
         IMAGE_TAG = 'latest'
     }
@@ -52,7 +52,7 @@ pipeline {
         stage('Docker Build') {
             steps {
                 echo 'Building Docker image...'
-                bat 'docker build -t %IMAGE_NAME%:%IMAGE_TAG% .'
+                bat '"%DOCKER_CMD%" build -t %IMAGE_NAME%:%IMAGE_TAG% .'
             }
         }
 
@@ -65,11 +65,11 @@ pipeline {
                 )]) {
                     bat '''
                         @echo off
-                        echo %DOCKER_TOKEN% | docker login -u %DOCKER_USER% --password-stdin
+                        echo %DOCKER_TOKEN% | "%DOCKER_CMD%" login -u %DOCKER_USER% --password-stdin
                         if errorlevel 1 exit /b 1
-                        docker push %IMAGE_NAME%:%IMAGE_TAG%
+                        "%DOCKER_CMD%" push %IMAGE_NAME%:%IMAGE_TAG%
                         if errorlevel 1 exit /b 1
-                        docker logout
+                        "%DOCKER_CMD%" logout
                     '''
                 }
             }
